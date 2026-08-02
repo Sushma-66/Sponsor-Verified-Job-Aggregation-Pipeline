@@ -313,7 +313,8 @@ def main():
         return
 
     jobs_df = filter_by_date(jobs_df)
-    print(jobs_df["description"].iloc[0][:500] if jobs_df["description"].iloc[0] else "EMPTY/NONE")
+    print(type(jobs_df["description"].iloc[0]))
+    print(jobs_df["description"].iloc[0])
 
     if jobs_df.empty:
         print("No roles left after date filtering.")
