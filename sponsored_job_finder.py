@@ -201,7 +201,12 @@ def filter_by_skills(jobs_df: pd.DataFrame) -> pd.DataFrame:
     if desc_field is None:
         raise ValueError(f"Couldn't find a description field. Columns: {list(jobs_df.columns)}")
 
-    results = jobs_df[desc_field].apply(count_skill_matches)
+    def extract_description_text(value):
+        if isinstance(value, dict):
+            return value.get("text", "")
+        return value
+
+    results = jobs_df[desc_field].apply(extract_description_text).apply(count_skill_matches)
     jobs_df["_skill_match_count"] = results.apply(lambda r: r[0])
     jobs_df["_skills_found"] = results.apply(lambda r: ", ".join(r[1]))
 
