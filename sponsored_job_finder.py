@@ -225,7 +225,7 @@ def filter_by_date(jobs_df: pd.DataFrame) -> pd.DataFrame:
             print(f"Dropped {dropped} posting(s) marked expired=True.")
     elif any("expir" in c.lower() for c in jobs_df.columns):
         deadline_field = next(c for c in jobs_df.columns if "expir" in c.lower() and "date" in c.lower())
-        parsed = pd.to_datetime(jobs_df[deadline_field], errors="coerce")
+        parsed = pd.to_datetime(jobs_df[deadline_field], errors="coerce", utc=True).dt.tz_localize(None)
         keep_mask = parsed.isna() | (parsed >= today)
         dropped = (~keep_mask).sum()
         if dropped:
@@ -244,7 +244,7 @@ def filter_by_date(jobs_df: pd.DataFrame) -> pd.DataFrame:
         None,
     )
     if posted_field:
-        posted_parsed = pd.to_datetime(jobs_df[posted_field], errors="coerce")
+        posted_parsed = pd.to_datetime(jobs_df[posted_field], errors="coerce", utc=True).dt.tz_localize(None)
         age_days = (today - posted_parsed).dt.days
         keep_mask = age_days.isna() | (age_days <= MAX_POSTING_AGE_DAYS)
         dropped = (~keep_mask).sum()
