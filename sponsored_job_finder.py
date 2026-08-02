@@ -313,7 +313,7 @@ def main():
         return
 
     jobs_df = filter_by_date(jobs_df)
-    print(f"{len(jobs_df):,} roles remain after removing expired/stale postings.")
+    print(jobs_df["description"].iloc[0][:500] if jobs_df["description"].iloc[0] else "EMPTY/NONE")
 
     if jobs_df.empty:
         print("No roles left after date filtering.")
